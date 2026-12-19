@@ -1,0 +1,10 @@
+# Use dynamic IEEE rounding for both the primal and dual bounds.
+function(gudhi_wasserstein_rounding target)
+  if(MSVC)
+    target_compile_options(${target} PRIVATE /fp:strict)
+  elseif(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+    target_compile_options(${target} PRIVATE -ffp-model=strict)
+  else()
+    target_compile_options(${target} PRIVATE -frounding-math -ffp-contract=off -fno-math-errno)
+  endif()
+endfunction()

@@ -465,6 +465,12 @@
   </tr>
 </table>
 
+### Wasserstein distance
+
+The experimental \ref wasserstein_distance module compares persistence diagrams
+at orders one and two. It provides lower and upper distance bounds and can
+return a matching.
+
 ### Persistence representations
 
 <table>

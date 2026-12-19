@@ -27,6 +27,7 @@ from .cubical_complex import CubicalComplex
 from .periodic_cubical_complex import PeriodicCubicalComplex
 from .simplex_tree import SimplexTree
 from .rips_complex import RipsComplex
+from ._wasserstein import wasserstein_distance
 from .witness_complex import WitnessComplex
 from .strong_witness_complex import StrongWitnessComplex
 from .nerve_gic import CoverComplex
@@ -53,6 +54,7 @@ __all__ = [
     'PeriodicCubicalComplex',
     'SimplexTree',
     'RipsComplex',
+    'wasserstein_distance',
     'WitnessComplex',
     'StrongWitnessComplex',
     'CoverComplex',

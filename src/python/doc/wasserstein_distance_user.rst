@@ -44,6 +44,54 @@ Morozov, and Arnur Nigmetov.
 
 .. autofunction:: gudhi.hera.wasserstein_distance
 
+GUDHI (experimental)
+********************
+
+The native CPU solver gives a relative error bound on the distance for
+finite orders of at least one and ground norm exponents of at least one,
+including positive infinity for the ground norm. The bounds apply to the
+inputs and exponents as represented in double precision.
+For example, the following diagrams have squared Euclidean transport
+cost 50.5. The optimal matching sends one point from each diagram to
+the diagonal.
+
+.. testcode::
+
+    import gudhi
+
+    lower, upper, pairs = gudhi.wasserstein_distance(
+        [[0, 3], [0, 10]], [[0, 3], [0, 1]],
+        order=2, internal_p=2, delta=0.01, matching=True, return_bounds=True
+    )
+    assert lower**2 <= 50.5 <= upper**2
+    assert upper <= 1.01 * lower
+    assert set(map(tuple, pairs)) == {(0, 0), (1, -1), (-1, 1)}
+
+Automatic selection uses the sorted endpoints when the finite bars share a
+birth or death. For repeated bars on a small exact grid it can aggregate
+copies into integer supplies and demands. Otherwise it uses a sparse auction
+or shortest augmenting paths. The sparse solver checks the lower bound against
+all possible pairs, including those omitted from the optimization. Its design
+draws on Baptiste Genest and David Coeurjolly,
+`Scalable Exact Optimal Transport Assignments <https://arxiv.org/abs/2612.22399v1>`_,
+Sections 4, 5 and 8.3.
+
+The native solver requires IEEE arithmetic with dynamic rounding and gradual
+underflow. With ``method="optimal"`` it requires a proof of optimality of
+the matching. It can use the common-coordinate algorithms, aggregate repeated
+points or use shortest augmenting paths, sometimes initialized by an auction.
+For general exponents, the solver encloses powers using multiplication and
+square roots with directed rounding. It can cancel equal costs across an
+exchange. An improving exchange triggers a new optimality check after
+updating the matching. Large exponents can cause underflow even after
+rescaling, and some nearly equal costs cannot be distinguished.
+Bounds on the distance still account for floating-point rounding. This mode
+can raise ``RuntimeError`` if precision or work limits prevent certification.
+The other methods may return approximate matchings. The POT implementation
+above also supports automatic differentiation.
+
+.. autofunction:: gudhi.wasserstein_distance
+
 Basic example
 *************
 

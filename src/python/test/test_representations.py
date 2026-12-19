@@ -89,6 +89,11 @@ metrics_dict = {  # (class, metric_kwargs, tolerance_pytest_approx)
         dict(order=2, internal_p=2, n_jobs=4),
         dict(rel=1e-3),
     ),
+    "gudhi_wasserstein": (
+        WassersteinDistance(order=2, internal_p=2, mode="gudhi", delta=1e-5, n_jobs=4),
+        dict(order=2, internal_p=2, delta=1e-5, n_jobs=4),
+        dict(rel=1e-5),
+    ),
     "sliced_wasserstein": (
         SlicedWassersteinDistance(num_directions=100, n_jobs=4),
         dict(num_directions=100),
